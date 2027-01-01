@@ -5,31 +5,36 @@
 # https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5---3rd-party-Hardware-specification
 
 menu.opt=Optimize
-menu.upload_method=Bootloader Mode
+menu.upload_method=Upload Method
 menu.build_type=Build Type
 
 ##############################################################
 HPM5300EVK.name=HPM5300EVK
 
-HPM5300EVK.build.board=hpm5300evk
+HPM5300EVK.build.board=HPM5300EVK
+HPM5300EVK.build.family=HPM_EVK_BOARDS
 HPM5300EVK.build.arch=riscv32
 HPM5300EVK.build.soc_cfg=hpm5300
 HPM5300EVK.build.f_cpu=480000000L
 HPM5300EVK.build.mcu=HPM5361
 HPM5300EVK.build.soc_series=HPM5300
 HPM5300EVK.build.soc_flags="-DSOC_HAS_I2C0=1" "-DSOC_HAS_PWM=1" "-DSOC_HAS_RNG=1"
-HPM5300EVK.build.jlink_soc=HPM5361xCBx
+HPM5300EVK.build.soc=HPM5361ICB
+HPM5300EVK.build.openocd_probe=jlink
 HPM5300EVK.vid=0x34B7
 HPM5300EVK.pid=0x0005
 HPM5300EVK.upload.vid=0x34B7
 HPM5300EVK.upload.pid=0x0005
 HPM5300EVK.build.core=hpmicro
 HPM5300EVK.build.cpu_flags=
-HPM5300EVK.build.variant=hpm5300evk
+HPM5300EVK.build.variant=HPM5361ICB
 HPM5300EVK.upload.tool=Serial
+HPM5300EVK.program.tool.default=jlink
 
 #-- Optimizations
-HPM5300EVK.menu.opt.osstd=Smallest (default)
+HPM5300EVK.menu.opt.osstd=Smallest (-Os)
+HPM5300EVK.menu.opt.osstd.build.flags.optimize=-Os
+HPM5300EVK.menu.opt.osstd.build.flags.ldspecs=
 
 HPM5300EVK.menu.opt.o1std=Fast (-O1)
 HPM5300EVK.menu.opt.o1std.build.flags.optimize=-O1
@@ -39,7 +44,7 @@ HPM5300EVK.menu.opt.o2std=Faster (-O2)
 HPM5300EVK.menu.opt.o2std.build.flags.optimize=-O2
 HPM5300EVK.menu.opt.o2std.build.flags.ldspecs=
 
-HPM5300EVK.menu.opt.o3std=Fastest (-O3)
+HPM5300EVK.menu.opt.o3std=DSP Optimization (-O3)
 HPM5300EVK.menu.opt.o3std.build.flags.optimize=-O3
 HPM5300EVK.menu.opt.o3std.build.flags.ldspecs=
 
@@ -63,6 +68,15 @@ HPM5300EVK.menu.build_type.ram.build.build_type=RAM
 #---------------------------- UPLOAD METHODS ---------------------------
 # Upload methods is designed to upload sketch to board by [BOOTROM] via USB(USB0) or Serial(UART0)
 #
+
+HPM5300EVK.menu.upload_method.OpenOCDFT2232=FT2232 (JTAG)
+HPM5300EVK.menu.upload_method.OpenOCDFT2232.upload.protocol=ft2232
+HPM5300EVK.menu.upload_method.OpenOCDFT2232.upload.tool=ft2232_upload
+
+HPM5300EVK.menu.upload_method.OpenOCDJLink=JLink (JTAG)
+HPM5300EVK.menu.upload_method.OpenOCDJLink.upload.protocol=jlink
+HPM5300EVK.menu.upload_method.OpenOCDJLink.upload.tool=jlink_upload
+
 HPM5300EVK.menu.upload_method.DFUUploadMethod=USB
 HPM5300EVK.menu.upload_method.DFUUploadMethod.upload.protocol=gdb_bmp
 HPM5300EVK.menu.upload_method.DFUUploadMethod.upload.tool=bootrom_usb_upload
@@ -74,25 +88,29 @@ HPM5300EVK.menu.upload_method.serialMethod.upload.tool=bootrom_serial_upload
 ##############################################################
 HPM5301EVKLITE.name=HPM5301EVKLITE
 
-HPM5301EVKLITE.build.board=hpm5301evklite
+HPM5301EVKLITE.build.board=HPM5301EVKLITE
+HPM5301EVKLITE.build.family=HPM_EVK_BOARDS
 HPM5301EVKLITE.build.arch=riscv32
 HPM5301EVKLITE.build.soc_cfg=hpm5301
 HPM5301EVKLITE.build.f_cpu=480000000L
 HPM5301EVKLITE.build.mcu=HPM5301
 HPM5301EVKLITE.build.soc_series=HPM5300
-HPM5301EVKLITE.build.soc_flags="-DSOC_HAS_I2C2=1"
-HPM5301EVKLITE.build.jlink_soc=HPM5301xEGx
+HPM5301EVKLITE.build.soc_flags="-DSOC_HAS_I2C2=1" "-DNO_BOARD_TIMER_SUPPORT=1"
+HPM5301EVKLITE.build.soc=HPM5301IEG
+HPM5301EVKLITE.build.openocd_probe=jlink
 HPM5301EVKLITE.vid=0x34B7
 HPM5301EVKLITE.pid=0x0005
 HPM5301EVKLITE.upload.vid=0x34B7
 HPM5301EVKLITE.upload.pid=0x0005
 HPM5301EVKLITE.build.core=hpmicro
 HPM5301EVKLITE.build.cpu_flags=
-HPM5301EVKLITE.build.variant=hpm5301evklite
+HPM5301EVKLITE.build.variant=HPM5301IEG
 HPM5301EVKLITE.upload.tool=Serial
 
 #-- Optimizations
-HPM5301EVKLITE.menu.opt.osstd=Smallest (default)
+HPM5301EVKLITE.menu.opt.osstd=Smallest (-Os)
+HPM5301EVKLITE.menu.opt.osstd.build.flags.optimize=-Os
+HPM5301EVKLITE.menu.opt.osstd.build.flags.ldspecs=
 
 HPM5301EVKLITE.menu.opt.o1std=Fast (-O1)
 HPM5301EVKLITE.menu.opt.o1std.build.flags.optimize=-O1
@@ -102,7 +120,7 @@ HPM5301EVKLITE.menu.opt.o2std=Faster (-O2)
 HPM5301EVKLITE.menu.opt.o2std.build.flags.optimize=-O2
 HPM5301EVKLITE.menu.opt.o2std.build.flags.ldspecs=
 
-HPM5301EVKLITE.menu.opt.o3std=Fastest (-O3)
+HPM5301EVKLITE.menu.opt.o3std=DSP Optimization (-O3)
 HPM5301EVKLITE.menu.opt.o3std.build.flags.optimize=-O3
 HPM5301EVKLITE.menu.opt.o3std.build.flags.ldspecs=
 
@@ -129,3 +147,81 @@ HPM5301EVKLITE.menu.build_type.ram.build.build_type=RAM
 HPM5301EVKLITE.menu.upload_method.serialMethod=Serial
 HPM5301EVKLITE.menu.upload_method.serialMethod.upload.protocol=gdb_bmp
 HPM5301EVKLITE.menu.upload_method.serialMethod.upload.tool=bootrom_serial_upload
+
+HPM5301EVKLITE.menu.upload_method.OpenOCDFT2232=FT2232 (JTAG)
+HPM5301EVKLITE.menu.upload_method.OpenOCDFT2232.upload.protocol=ft2232
+HPM5301EVKLITE.menu.upload_method.OpenOCDFT2232.upload.tool=ft2232_upload
+
+HPM5301EVKLITE.menu.upload_method.OpenOCDJLink=JLink (JTAG)
+HPM5301EVKLITE.menu.upload_method.OpenOCDJLink.upload.protocol=jlink
+HPM5301EVKLITE.menu.upload_method.OpenOCDJLink.upload.tool=jlink_upload
+
+##############################################################
+HPM53_PICO.name=HPM53 Pico
+
+HPM53_PICO.build.board=HPM53_PICO
+HPM53_PICO.build.family=REFAB_TECH
+HPM53_PICO.build.arch=riscv32
+HPM53_PICO.build.soc_cfg=hpm5300
+HPM53_PICO.build.f_cpu=480000000L
+HPM53_PICO.build.mcu=HPM5361
+HPM53_PICO.build.soc_series=HPM5300
+HPM53_PICO.build.soc_flags="-DSOC_HAS_I2C2=1" "-DSOC_HAS_PWM=1" "-DSOC_HAS_RNG=1"
+HPM53_PICO.build.soc=HPM5361ICF
+HPM53_PICO.build.openocd_probe=cmsis_dap
+HPM53_PICO.vid=0x1A86
+HPM53_PICO.pid=0x7021
+HPM53_PICO.upload.vid=0x1A86
+HPM53_PICO.upload.pid=0x7021
+HPM53_PICO.build.core=hpmicro
+HPM53_PICO.build.cpu_flags=
+HPM53_PICO.build.i2c_num=2
+HPM53_PICO.build.variant=HPM5361ICF
+HPM53_PICO.upload.tool=OpenOCD DAPLink (JTAG)
+HPM53_PICO.program.tool.default=cmsis_dap
+
+#-- Optimizations
+HPM53_PICO.menu.opt.osstd=Smallest (-Os)
+HPM53_PICO.menu.opt.osstd.build.flags.optimize=-Os
+HPM53_PICO.menu.opt.osstd.build.flags.ldspecs=
+
+HPM53_PICO.menu.opt.o1std=Fast (-O1)
+HPM53_PICO.menu.opt.o1std.build.flags.optimize=-O1
+HPM53_PICO.menu.opt.o1std.build.flags.ldspecs=
+
+HPM53_PICO.menu.opt.o2std=Faster (-O2)
+HPM53_PICO.menu.opt.o2std.build.flags.optimize=-O2
+HPM53_PICO.menu.opt.o2std.build.flags.ldspecs=
+
+HPM53_PICO.menu.opt.o3std=DSP Optimization (-O3)
+HPM53_PICO.menu.opt.o3std.build.flags.optimize=-O3
+HPM53_PICO.menu.opt.o3std.build.flags.ldspecs=
+
+HPM53_PICO.menu.opt.ogstd=Debug (-g)
+HPM53_PICO.menu.opt.ogstd.build.flags.optimize=-Og
+HPM53_PICO.menu.opt.ogstd.build.flags.ldspecs=
+
+HPM53_PICO.menu.build_type.ram=RAM
+HPM53_PICO.menu.build_type.ram.build.linker_file=ram
+HPM53_PICO.menu.build_type.ram.build.build_type_flag=
+HPM53_PICO.menu.build_type.ram.build.build_type=RAM
+
+HPM53_PICO.menu.build_type.flash=FLASH
+HPM53_PICO.menu.build_type.flash.build.linker_file=flash_xip
+HPM53_PICO.menu.build_type.flash.build.build_type_flag="-DFLASH_XIP"
+HPM53_PICO.menu.build_type.flash.build.build_type=FLASH
+
+
+################################################################################
+
+#---------------------------- UPLOAD METHODS ---------------------------
+# Upload methods is designed to upload sketch to board by [BOOTROM] via USB(USB0) or Serial(UART0)
+#
+
+HPM53_PICO.menu.upload_method.OpenOCDDapLink=OpenOCD DAPLink (JTAG)
+HPM53_PICO.menu.upload_method.OpenOCDDapLink.upload.protocol=cmsis-dap
+HPM53_PICO.menu.upload_method.OpenOCDDapLink.upload.tool=cmsis_dap_upload
+
+HPM53_PICO.menu.upload_method.serialMethod=Serial
+HPM53_PICO.menu.upload_method.serialMethod.upload.protocol=gdb_bmp
+HPM53_PICO.menu.upload_method.serialMethod.upload.tool=bootrom_serial_upload

@@ -1,0 +1,16 @@
+{
+  "name": "framework-hpmicroduino",
+  "version": "0.0.0",
+  "description": "Arduino Framework for the HPMicro series of SoCs",
+  "keywords": [
+    "framework",
+    "arduino",
+    "hpmicro"
+  ],
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "maintainer": "skuodi",
+    "url": "https://github.com/hpmicroduino/hpmicroduino"
+  }
+}

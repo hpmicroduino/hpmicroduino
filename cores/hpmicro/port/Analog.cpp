@@ -3,12 +3,22 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
+ * Modified by: skuodi (c) 2026
  */
 #include "Analog.h"
 
+static uint8_t __analogReturnedWidthDiscarded = 0;
+
 volatile uint32 tone_count[PIN_MAX_NUM] = { 0 };
 
-int16 analogRead(pin_size_t pinNumber)
+void analogReadResolution(uint8_t bits) {
+  if (!bits || bits > BOARD_ADC_RESOLUTION_BITS) {
+    return;
+  }
+  __analogReturnedWidthDiscarded = BOARD_ADC_RESOLUTION_BITS - bits;
+}
+
+int analogRead(pin_size_t pinNumber)
 {
     uint8 max_retry = 5;
     assert(pinNumber < sizeof(PIN_MAP) / sizeof(hpm_pin_info_t));
@@ -31,9 +41,9 @@ int16 analogRead(pin_size_t pinNumber)
         if (adc16_get_oneshot_result(adc_info->base, adc_info->ch, &result) == status_success) {
             if (adc16_is_nonblocking_mode(adc_info->base)) {
                 adc16_get_oneshot_result(adc_info->base, adc_info->ch, &result);
-                return result >> 6;
+                return result >> __analogReturnedWidthDiscarded;
             }
-            return result >> 6;
+            return result >> __analogReturnedWidthDiscarded;
         }
     }
     return -1;
@@ -54,7 +64,7 @@ void analogWrite(pin_size_t pinNumber, int value)
     pwm_set_start_count(pwm_info->base, 0, 0);
     pinMode(pinNumber, PWM);
 
-    pwm_update_raw_cmp_edge_aligned(pwm_info->base, pwm_info->cmp_index, 1.0f * (1.0f - value / 255.0f) * pwm_info->reload);
+    pwm_update_raw_cmp_edge_aligned(pwm_info->base, pwm_info->cmp_index, 1.0f * (1.0f - value / 255.0f) * pwm_info->reload + 1);
     pwm_issue_shadow_register_lock_event(pwm_info->base);
     pwm_start_counter(pwm_info->base);
 #else

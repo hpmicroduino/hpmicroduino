@@ -3,9 +3,12 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
+ * Modified by: skuodi (c) 2026
  */
 #include "usbd_core.h"
 #include "hpm_usb_device.h"
+#include "hpm_soc_irq.h"
+#include "hpm_interrupt.h"
 
 #ifndef USB_NUM_BIDIR_ENDPOINTS
 #define USB_NUM_BIDIR_ENDPOINTS CONFIG_USBDEV_EP_NUM

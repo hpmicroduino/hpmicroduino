@@ -1,6 +1,8 @@
 @echo off
 rem Copyright 2024 hpmicro
 rem SPDX-License-Identifier: BSD-3-Clause
+rem
+rem Modified by: skuodi (c) 2026
 
 setlocal enabledelayedexpansion
 set TOOL_PATH=%1%

@@ -1,0 +1,272 @@
+/*
+ * Copyright (c) 2024 HPMicro
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+*/
+
+#ifndef Pins_Arduino_h
+#define Pins_Arduino_h
+#include "board.h"
+#include "hpm_adc16_drv.h"
+#include "hpm_gpio_regs.h"
+#include "hpm_clock_drv.h"
+#include "port/hpm_types.h"
+#include "class/ring_buffer.h"
+
+#ifdef __cplusplus
+extern "C"{
+#endif
+#define NUM_DIGITAL_PINS            PIN_MAX_NUM
+#define NUM_ANALOG_INPUTS           10
+#define analogInputToDigitalPin(p)  ((p < 8 ) ? (p + 3) : \
+                                     (p == 8) ? PB14    : \
+                                     (p == 9) ? PB15    : -1)
+
+#define digitalPinHasPWM(p)         (p < PIN_MAX_NUM ? true : false)
+
+#define LED_BUILTIN   PIN_LED_BUILTIN
+#define PIN_PUSH_BUTTON_PRESSED HIGH
+
+#define PIN_SPI_SS    PA26
+#define PIN_SPI_MOSI  PA29
+#define PIN_SPI_MISO  PA28
+#define PIN_SPI_SCK   PA27
+#define PIN_PWM       PA30
+#define PIN_ADC       PB01
+
+/* Definiton for usb mouse sample */
+#define PIN_USB_MOUSE_MOVE_UP       PA00
+#define PIN_USB_MOUSE_MOVE_DOWN     PA13
+#define PIN_USB_MOUSE_MOVE_LEFT     PA12
+#define PIN_USB_MOUSE_MOVE_RIGHT    PA11
+#define PIN_USB_MOUSE_BUTTON        PA00
+
+typedef enum {
+    PY02 = 0,
+    PY01,
+    PY00,
+    PB13,
+    PB12,
+    PB00,
+    PB08,
+    PB09,
+    PB11,
+    PB10,
+    PB01,
+    PA30,
+    PA29,
+    PA28,
+    PA27,
+    PA26,
+    PB15,
+    PB14,
+    PA01,
+    PA00,
+    PA13,
+    PA12,
+    PA11,
+    PA10,
+    PA09,
+    PA08,
+    PY03,
+    PA02,
+    PIN_MAX_NUM,
+    
+    PIN_CONSOLE_TX  = PY00,
+    PIN_CONSOLE_RX  = PY01,
+    PIN_LED_BUILTIN = PY02,
+    PIN_PUSH_BUTTON = PA02,
+    PIN_LED_RGB     = PY03,
+} pin_index_t;
+typedef int pin_size_t;
+
+#define BOARD_NR_GPIO_PINS         PIN_MAX_NUM
+#define BOARD_NR_PWM_PINS          27
+#define BOARD_NR_ADC_PINS          10
+#define BOARD_ADC_RESOLUTION_BITS  16
+#define ADC_MAX_RESOLUTION         BOARD_ADC_RESOLUTION_BITS
+#define ADC_MAX_VALUE              65535
+
+// Arduino compatible A0-A9 defines:
+#define A0  PB13
+#define A1  PB12
+#define A2  PB00
+#define A3  PB08
+#define A4  PB09
+#define A5  PB11
+#define A6  PB10
+#define A7  PB01
+#define A8  PB14
+#define A9  PB15
+
+#define USART_RX_BUF_SIZE  (128)
+#define USART_TX_BUF_SIZE  (128)
+
+#define GPIO0_A_IRQ_GROUP    0
+#define GPIO0_B_IRQ_GROUP    1
+#define GPIO0_X_IRQ_GROUP    2
+#define GPIO0_Y_IRQ_GROUP    3
+
+typedef struct usart_dev{
+    UART_Type* base;
+    clock_name_t clock_name;
+    uint8_t tx_buf[USART_TX_BUF_SIZE];
+    uint8_t rx_buf[USART_RX_BUF_SIZE];
+    ring_buffer *rb;                 /**< RX ring buffer */
+    ring_buffer *wb;                 /**< TX ring buffer */
+    uint32_t irq_num;
+    uint32_t tx_ioc_idx;
+    uint32_t tx_ioc_fun;
+    bool tx_pioc;
+    uint32_t tx_pioc_fun;
+
+    uint32_t rx_ioc_idx;
+    uint32_t rx_ioc_fun;
+    bool rx_pioc;
+    uint32_t rx_pioc_fun;
+
+    pin_size_t tx_pin;
+    pin_size_t rx_pin;
+} uart_dev_t;
+typedef struct _pwm_info {
+    PWM_Type *base;
+    clock_name_t clock;
+    uint32_t pin;
+    uint32_t cmp_index;
+    uint32_t reload;
+    uint32_t irq_num;
+    uint32_t ioc_idx;
+    uint32_t ioc_fun;
+    bool pioc;
+    uint32_t pioc_idx;
+    uint32_t pioc_fun;
+    uint32_t irq_group;
+} pwm_info_t;
+
+typedef struct gpio_isr_info {
+    voidFuncPtrParam handler;
+    void *arg;
+} gpio_isr_info_t;
+extern gpio_isr_info_t gpio_handlers[8][32];
+typedef struct _adc_info {
+    ADC16_Type* base;
+    uint32_t ch;
+    clock_name_t clock_name;
+    uint32_t irq_num;
+    uint32_t sample_cycle;
+    const char *name;
+    uint32_t ioc_idx;
+    uint32_t ioc_fun;
+    bool pioc;
+    uint32_t pioc_idx;
+    uint32_t pioc_fun;
+} adc_info_t;
+extern uart_dev_t uart_console;
+extern uart_dev_t uart_console2;
+
+typedef struct {
+    GPIO_Type* ctrl;
+    uint8_t oe;
+    uint8_t do_idx;
+    uint8_t di_idx;
+    uint8_t pin;
+    uint32_t ioc_idx;
+    uint32_t ioc_fun;
+    uint32_t irq_num;
+    bool pioc;
+    uint32_t pioc_fun;
+    bool bioc;
+    uint32_t bioc_fun;
+    uint32_t irq_group;
+} gpio_desc_t;
+
+typedef struct spi_dev
+{
+    SPI_Type *spi;
+    uint8_t mode;
+    clock_name_t clock_name;
+    uint32_t irq_num;
+    uint16_t cs_ioc_pad;
+    uint32_t cs_ioc_func;
+    uint16_t clk_ioc_pad;
+    uint32_t clk_ioc_func;
+    uint16_t miso_ioc_pad;
+    uint32_t miso_ioc_func;
+    uint16_t mosi_ioc_pad;
+    uint32_t mosi_ioc_func;
+    uint16_t io2_ioc_pad;
+    uint32_t io2_ioc_func;
+    uint16_t io3_ioc_pad;
+    uint32_t io3_ioc_func;
+    uint32_t spi_pins_ioc_ctl;
+    uint8_t status;
+    voidFuncPtrParam isr_handler;
+    void *isr_arg;
+} spi_dev_t;
+
+extern spi_dev_t spi1_dev;
+
+typedef struct i2c_dev
+{
+    I2C_Type *i2c;
+    clock_name_t clock_name;
+    uint32_t irq_num;
+    uint16_t scl_ioc_pad;
+    uint32_t scl_ioc_func;
+    uint32_t scl_ioc_pad_ctrl;
+    uint16_t sda_ioc_pad;
+    uint32_t sda_ioc_func;
+    uint32_t sda_ioc_pad_ctrl;
+    bool is_master;
+    uint8_t status;
+    voidFuncPtr isr_handler;
+    void *isr_arg;
+} i2c_dev_t;
+extern i2c_dev_t i2c2_dev;
+extern i2c_dev_t i2c3_dev;
+
+/**
+ * @brief Stores HPMicro-specific information related to a given Maple pin.
+ * @see PIN_MAP
+ */
+typedef struct hpm_pin_info {
+    const gpio_desc_t *gpio_device;      /**< Maple pin's GPIO device */
+    const pwm_info_t *pwm_device;    /**< Pin's timer device, if any. */
+    const adc_info_t *adc_device;        /**< ADC device, if any. */
+} hpm_pin_info_t;
+
+/**
+ * @brief Maps each Maple pin to a corresponding hpmicro pin info.
+ * @see hpm_pin_info_t
+ */
+extern const hpm_pin_info_t PIN_MAP[BOARD_NR_GPIO_PINS];
+/**
+ * @brief Pins capable of PWM output.
+ *
+ * Its length is BOARD_NR_PWM_PINS.
+ */
+extern const uint8 boardPWMPins[];
+
+/**
+ * @brief Array of pins capable of analog input.
+ *
+ * Its length is BOARD_NR_ADC_PINS.
+ */
+extern const uint8 boardADCPins[];
+
+/**
+ * @brief Pins which are connected to external hardware.
+ *
+ * For example, on Maple boards, it always at least includes
+ * PB1 for the LED.  Its length is BOARD_NR_USED_PINS.
+ */
+extern const uint8 boardUsedPins[];
+
+extern const pwm_info_t pwm_info[];
+extern const adc_info_t adc_info[];
+
+#ifdef __cplusplus
+} // extern "C"
+#endif
+#endif

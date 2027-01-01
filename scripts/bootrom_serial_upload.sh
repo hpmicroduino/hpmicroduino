@@ -1,0 +1,45 @@
+#!/bin/bash
+
+#  Copyright 2026 hpmicro
+#  SPDX-License-Identifier: BSD-3-Clause
+#
+#  Modified by: skuodi (c) 2026, based on bootrom_serial_upload.cmd
+
+CMD_EXEC=$1/hpm_manufacturing_cmd
+IMAGE_UTIL_EXEC=$1/hpm_img_util
+BIN_FILE=$3
+BUILD_TMP_DIR=$2
+COMPORT=/dev/$4
+BUILD_TYPE=$5
+IMAGE_JSON_PATH=$BUILD_TMP_DIR/image.json
+CMD_LINE_RAM="load-image $BUILD_TMP_DIR/$BIN_FILE"
+CMD_LINE_FLASH="config-memory 0x10000 0x200 -r write-memory 0x10000 0x80000400 $BUILD_TMP_DIR/$BIN_FILE"
+
+if [[ $BUILD_TYPE == "RAM" ]]; then
+    echo "Using RAM build type, this build type will lost all program data once the device is reset"
+    echo "{" > $IMAGE_JSON_PATH
+    echo "    \"boot_image\": {" >> $IMAGE_JSON_PATH
+    echo "        \"firmware_info\": [" >> $IMAGE_JSON_PATH
+    echo "            {" >> $IMAGE_JSON_PATH
+    echo "                \"binary_path\": \"$BUILD_TMP_DIR/$BIN_FILE\"," >> $IMAGE_JSON_PATH
+    echo "                \"entry_point\": \"0\"," >> $IMAGE_JSON_PATH
+    echo "                \"fw_type\": \"application\"," >> $IMAGE_JSON_PATH
+    echo "                \"hash_type\": \"none\"," >> $IMAGE_JSON_PATH
+    echo "                \"is_encrypted\": false," >> $IMAGE_JSON_PATH
+    echo "                \"load_addr\": \"0\"," >> $IMAGE_JSON_PATH
+    echo "                \"offset\": \"auto\"" >> $IMAGE_JSON_PATH
+    echo "            }" >> $IMAGE_JSON_PATH
+    echo "        ]," >> $IMAGE_JSON_PATH
+    echo "        \"header\": {" >> $IMAGE_JSON_PATH
+    echo "            \"fuse_version\": 0," >> $IMAGE_JSON_PATH
+    echo "            \"offset\": \"0\"," >> $IMAGE_JSON_PATH
+    echo "            \"sw_version\": 0" >> $IMAGE_JSON_PATH
+    echo "        }" >> $IMAGE_JSON_PATH
+    echo "    }," >> $IMAGE_JSON_PATH
+    echo "    \"output_path\": \"$BUILD_TMP_DIR/$BIN_FILE\"" >> $IMAGE_JSON_PATH
+    echo "}" >> $IMAGE_JSON_PATH
+    $IMAGE_UTIL_EXEC -- create_image $IMAGE_JSON_PATH
+    $CMD_EXEC -c -p $COMPORT -r "$CMD_LINE_RAM"
+else
+    $CMD_EXEC -c -p $COMPORT -r "write-memory 0x0 0x200 [[0xfcf90002,0x07,0x100e,0x0]]" -r "$CMD_LINE_FLASH"
+fi

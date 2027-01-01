@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
+ * Modified by: skuodi (c) 2026
  */
 
 #ifndef _WIRE_H_
@@ -14,6 +15,13 @@ extern "C" {
 #include "arduino/i2c_com.h"
 }
 
+// I2C_SOC_TRANSFER_COUNT_MAX is set to 65536 for HPM53
+// which is larger than available RAM so we cap it at 2048
+#if I2C_SOC_TRANSFER_COUNT_MAX > 2048
+#undef I2C_SOC_TRANSFER_COUNT_MAX
+#define I2C_SOC_TRANSFER_COUNT_MAX 2048
+#endif
+
 class TwoWire :public Stream {
 
 public:
@@ -21,8 +29,8 @@ public:
     void begin(); /* as master */
     void begin(uint8_t address); /* as slave */
     void end(void);
-    uint8_t requestFrom(uint8_t address, uint16_t quantity);
-    uint8_t requestFrom(uint8_t address, uint16_t quantity, bool stop);
+    uint8_t requestFrom(uint8_t address, unsigned int quantity);
+    uint8_t requestFrom(uint8_t address, unsigned int quantity, bool stop);
     void beginTransmission(uint8_t address);
     uint8_t endTransmission(void);
     uint8_t endTransmission(bool stop);
