@@ -2,13 +2,24 @@
 
 The Arduino HPMicro project is an open source project to support the development of Arduino-compatible boards based on the HPMicro SoC.
 
-#### Need help or have a question? [Open a new Issue or search for existing issues](https://github.com/hpmicro/arduino/issues)
+## Usage
+
+The HPMicroDuino core can be installed using the Arduino Boards Manager by adding the URL of the JSON manifest of the latest version of the core:
+
+http://github.com/hpmicroduino/hpmicroduino_tools/releases/latest/download/package_hpmicroduino_index.json
+
+Once the Boards Manager index is refreshed, HPMicroDuino should apppear under the list of boards packages available for installation.
+
+> [!WARNING]
+> - Only Arduino IDE >= 2 is supported.
+> - Since the DSP-capable [cross-compiler used for this boards package](https://github.com/andestech/Andes-Development-Kit/releases) is only available in Linux and Windows variants, this boards package only supports Windows and Linux hosts.
 
 ## Supported Boards
 
 Here are the boards supported by the Arduino HPMicro project:
 
-| **Board**  | **Soc** | **schematic diagram**    | **Pin Informations** |
-|----------|:---------------:|:--------------:|:------------------:|
-| HPM5300EVK    |      HPM5361      |    [HPM5300](http://www.hpmicro.com/down.aspx?DId=3d0cc6ad-dd0b-4ed2-a3bb-4c3b8807dd30&LId=&SkipL=T)    | [HPM5300EVK Pin Infos](https://github.com/hpmicro/arduino/blob/main/variants/hpm5300evk/README_hpm5300evk_Arduino_en.md) |
-| HPM5301EVKLITE    |      HPM5301       |     | [HPM5301EVKLITE Pin Infos](https://github.com/hpmicro/arduino/blob/main/variants/hpm5301evklite/README_hpm5301evklite_Arduino_en.md) |
+| **Board**      |  **Soc**   |                                     **schematic diagram**                                      |                                **Pin Informations**                                 |
+| -------------- | :--------: | :--------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: |
+| HPM5300EVK     | HPM5361ICB | [HPM5300EVKREVC](https://www.hpmicro.com/Public/Uploads/uploadfile/files/20240620/HPM5300EVKREVC.pdf) |     [HPM5300EVK Pin Infos](variants/HPM5361ICB/README_hpm5300evk_Arduino_en.md)     |
+| HPM5301EVKLITE |  HPM5301IEG   |                                                                                                | [HPM5301EVKLITE Pin Infos](variants/HPM5301IEG/README_hpm5301evklite_Arduino_en.md) |
+| HPM53 Pico     | HPM5361ICF |                                                                                                |         [HPM53 Pico Pinout](variants/HPM5361ICF/HPM53_Pico_v1.0_pinout.png)         |

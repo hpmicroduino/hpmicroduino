@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
+ * Modified by: skuodi (c) 2026
  */
 
 #include "Wire.h"
@@ -47,7 +48,7 @@ void TwoWire::end()
     clock_remove_from_group(this->i2c_dev->clock_name, 0);
 }
 
-uint8_t TwoWire::requestFrom(uint8_t address, uint16_t quantity)
+uint8_t TwoWire::requestFrom(uint8_t address, unsigned int quantity)
 {
     hpm_stat_t stat = status_success;
     if (this->i2c_dev->is_master == false) {
@@ -64,7 +65,7 @@ uint8_t TwoWire::requestFrom(uint8_t address, uint16_t quantity)
     return quantity;
 }
 
-uint8_t TwoWire::requestFrom(uint8_t address, uint16_t quantity, bool stop)
+uint8_t TwoWire::requestFrom(uint8_t address, unsigned int quantity, bool stop)
 {
     hpm_stat_t stat = status_success;
     if (this->i2c_dev->is_master == false) {
@@ -109,12 +110,13 @@ uint8_t TwoWire::endTransmission(void)
         return I2C_DATA_TOO_LONG;
     }
     this->i2c_check_dead_lock_reset();
-    stat = i2c_master_transfer(this->i2c_dev->i2c, this->slave_address,
-                               this->write_buffer, this->transmission_size,
-                               I2C_WR);
+    stat = i2c_master_write(this->i2c_dev->i2c, this->slave_address,
+                            this->write_buffer, this->transmission_size);
     this->is_transmission = false;
     if (stat == status_timeout) {
         return I2C_TIMEOUT;
+    } else if (stat == status_i2c_no_addr_hit) {
+        return I2C_NACK_ADDR;
     } else if (stat == status_i2c_no_ack) {
         return I2C_NACK_DATA;
     } else if (stat == status_success) {
@@ -207,7 +209,7 @@ void TwoWire::setWireTimeout(uint32_t timeout, bool reset_with_timeout)
 void TwoWire::clearWireTimeoutFlag(void)
 {
     this->transfer_timeout_flag = false;
-    i2s_gen_reset_signal(this->i2c_dev->i2c, 9);
+    i2c_gen_reset_signal(this->i2c_dev->i2c, 9);
     board_delay_ms(10);
 }
 
@@ -326,7 +328,7 @@ void TwoWire::i2c_bus_clear()
     } else {
         return;
     }
-    i2s_gen_reset_signal(this->i2c_dev->i2c, 9);
+    i2c_gen_reset_signal(this->i2c_dev->i2c, 9);
     board_delay_ms(100);
 }
 
@@ -362,7 +364,7 @@ void TwoWire::i2c_check_dead_lock_reset(void)
             }
             if (hpm_csr_get_core_cycle() > expected_ticks) {
                 if (this->reset_on_timeout == true) {
-                    i2s_gen_reset_signal(this->i2c_dev->i2c, 9);
+                    i2c_gen_reset_signal(this->i2c_dev->i2c, 9);
                     board_delay_ms(10);
                 }
                 this->transfer_timeout_flag = true;

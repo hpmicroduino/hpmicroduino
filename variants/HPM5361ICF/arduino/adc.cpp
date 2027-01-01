@@ -1,0 +1,123 @@
+/*
+ * Copyright (c) 2024 HPMicro
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+#include "port/hpm_types.h"
+#include "arduino/pins_arduino.h"
+#include "hpm_adc16_drv.h"
+
+const adc_info_t adc_info[BOARD_NR_ADC_PINS] = {
+    { /* PB13 */
+        .base = HPM_ADC0,
+        .ch = 5u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB13,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB12 */
+        .base = HPM_ADC0,
+        .ch = 4u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB12,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB00 */
+        .base = HPM_ADC0,
+        .ch = 15u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB00,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB08 */
+        .base = HPM_ADC0,
+        .ch = 11u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB08,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB09 */
+        .base = HPM_ADC0,
+        .ch = 1u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB09,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB11 */
+        .base = HPM_ADC0,
+        .ch = 3u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB11,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB10 */
+        .base = HPM_ADC0,
+        .ch = 2u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB10,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB01 */
+        .base = HPM_ADC0,
+        .ch = 14u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB01,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB15 */
+        .base = HPM_ADC0,
+        .ch = 6u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB14,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+    { /* PB14 */
+        .base = HPM_ADC0,
+        .ch = 7u,
+        .clock_name = clock_adc0,
+        .irq_num = IRQn_ADC0,
+        .sample_cycle = 20,
+        .name = "ADC0",
+        .ioc_idx = IOC_PAD_PB15,
+        .ioc_fun = IOC_PAD_FUNC_CTL_ANALOG_MASK,
+        .pioc = false,
+    },
+};
+

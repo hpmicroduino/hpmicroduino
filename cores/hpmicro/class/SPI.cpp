@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
+ * Modified by: skuodi (c) 2026
  */
 
 #include "SPI.h"
@@ -47,10 +48,7 @@ void SPIClass::begin(uint8 role, uint8_t io_mode)
         this->spi_config.mode = spi_slave_mode;
     }
     if (io_mode == SPI_QUAD_IO_MODE) {
-        HPM_IOC->PAD[this->spi_dev->io2_ioc_pad].FUNC_CTL = this->spi_dev->io2_ioc_func;
-        HPM_IOC->PAD[this->spi_dev->io3_ioc_pad].FUNC_CTL = this->spi_dev->io3_ioc_func;
-        HPM_IOC->PAD[this->spi_dev->io2_ioc_pad].PAD_CTL = this->spi_dev->spi_pins_ioc_ctl;
-        HPM_IOC->PAD[this->spi_dev->io3_ioc_pad].PAD_CTL = this->spi_dev->spi_pins_ioc_ctl;
+        io_mode = SPI_DUAL_IO_MODE;
     }
     this->spi_config.io_mode = (spi_data_phase_format_t)io_mode;
     hpm_spi_initialize(this->spi_dev->spi, &this->spi_config);
@@ -72,9 +70,9 @@ void SPIClass::beginTransaction(SPISettings settings, uint8 role)
         hpm_spi_set_sclk_frequency(this->spi_dev->spi, settings.clk);
     }
     if (settings.order == LSBFIRST) {
-        spi_set_shift_direction(this->spi_dev->spi, lsb_first);
+        spi_set_shift_direction(this->spi_dev->spi, spi_lsb_first);
     } else {
-        spi_set_shift_direction(this->spi_dev->spi, msb_first);
+        spi_set_shift_direction(this->spi_dev->spi, spi_msb_first);
     }
     if (settings.data_mode == SPI_MODE0) {
         spi_set_clock_polarity(this->spi_dev->spi, spi_sclk_low_idle);
@@ -99,9 +97,9 @@ void SPIClass::endTransaction(void)
 void SPIClass::setBitOrder(BitOrder _bitOrder)
 {
     if (_bitOrder == LSBFIRST) {
-        spi_set_shift_direction(this->spi_dev->spi, lsb_first);
+        spi_set_shift_direction(this->spi_dev->spi, spi_lsb_first);
     } else {
-        spi_set_shift_direction(this->spi_dev->spi, msb_first);
+        spi_set_shift_direction(this->spi_dev->spi, spi_msb_first);
     }
 }
 

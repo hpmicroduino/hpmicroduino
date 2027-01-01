@@ -3,9 +3,9 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
+ * Modified by: skuodi (c) 2026
+ * 
  */
-#include "board.h"
-#include "Arduino.h"
 
 #define PIN_TEST   PIN_PWM
 

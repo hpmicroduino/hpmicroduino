@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
+ * Modified by: skuodi (c) 2026
  */
 #ifndef _DELAY_H
 #define _DELAY_H
@@ -15,5 +16,6 @@ unsigned long millis(void);
 unsigned long micros(void);
 void delay(unsigned long);
 void delayMicroseconds(unsigned int us);
+void delayNanoseconds(unsigned int ns);
 
 #endif

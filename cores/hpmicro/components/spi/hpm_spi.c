@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
+ * Modified by: skuodi (c) 2026
  */
 
 #include "hpm_spi.h"
@@ -789,7 +790,7 @@ void hpm_spi_get_default_init_config(spi_initialize_config_t *config)
     config->clk_phase = spi_sclk_sampling_odd_clk_edges;
     config->data_len = 8;
     config->data_merge = false;
-    config->direction = msb_first;
+    config->direction = spi_msb_first;
 }
 
 hpm_stat_t hpm_spi_initialize(SPI_Type *ptr, spi_initialize_config_t *config)
